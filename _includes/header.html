@@ -2,22 +2,65 @@
   <div class="navigation-wrapper">
     <nav role="navigation">
       <ul id="js-navigation-menu" class="navigation-menu show">
-        <li class="nav-link"><a href="{{ site.site_baseurl }}">{{ "HOME" }}</a>
+        <li class="nav-link"><a href="{{ site.site_baseurl }}">{{ "HOME" }}</a></li>
         {% for page in site.pages %}
           {% if page.title and page.main_nav != false %}
-          <li class="nav-link"><a href="{{ page.url | prepend: site.site_baseurl }}">{{ page.title }}</a>
+          <li class="nav-link"><a href="{{ page.url | prepend: site.site_baseurl }}">{{ page.title }}</a></li>
           {% endif %}
         {% endfor %}
-        <li class="nav-link"><a href="https://nbaage.com/">{{ "NBA-AGE" }}</a>
-        <li class="nav-link"><a href="https://nbaou.com/">{{ "NBA-OU" }}</a>
-        <li class="nav-link"><a href="https://nbawp.com/">{{ "NBA-WP" }}</a>
-        <li class="nav-link"><a href="https://atppoints.com/">{{ "ATP-Points" }}</a>
-        <li class="nav-link"><a href="https://wtapoints.com/">{{ "WTA-Points" }}</a>
+        <li class="nav-link nav-dropdown">
+          <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">NBA</button>
+          <ul class="nav-dropdown-menu">
+            <li><a href="https://nbaage.com/">NBA-AGE</a></li>
+            <li><a href="https://nbaou.com/">NBA-OU</a></li>
+            <li><a href="https://nbawp.com/">NBA-WP</a></li>
+            <li><a href="https://nbainjury.app/">NBA-INJURIES</a></li>
+          </ul>
+        </li>
+        <li class="nav-link nav-dropdown">
+          <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">TENNIS</button>
+          <ul class="nav-dropdown-menu">
+            <li><a href="https://atppoints.com/">ATP-Points</a></li>
+            <li><a href="https://wtapoints.com/">WTA-Points</a></li>
+          </ul>
+        </li>
       </ul>
     </nav>
   </div>
 </header>
+<script>
+(function () {
+  var dropdowns = document.querySelectorAll(".nav-dropdown");
 
+  function setOpen(dropdown, open) {
+    dropdown.classList.toggle("open", open);
+    var toggle = dropdown.querySelector(".nav-dropdown-toggle");
+    if (toggle) toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  }
 
+  function closeAll(except) {
+    dropdowns.forEach(function (dropdown) {
+      if (dropdown !== except) setOpen(dropdown, false);
+    });
+  }
 
+  dropdowns.forEach(function (dropdown) {
+    var toggle = dropdown.querySelector(".nav-dropdown-toggle");
+    if (!toggle) return;
+    toggle.addEventListener("click", function (event) {
+      event.preventDefault();
+      var open = dropdown.classList.contains("open");
+      closeAll();
+      setOpen(dropdown, !open);
+    });
+  });
 
+  document.addEventListener("click", function (event) {
+    if (!event.target.closest(".nav-dropdown")) closeAll();
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") closeAll();
+  });
+})();
+</script>
